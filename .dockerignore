@@ -1,0 +1,14 @@
+# Only the Rust binary's build inputs belong in the build context.
+**
+!Cargo.toml
+!Cargo.lock
+!src/
+!src/**/*.rs
+!data/
+!data/**/*.json
+!web/
+!web/**/*.css
+!web/**/*.html
+!web/**/*.js
+**/.env*
+**/.DS_Store

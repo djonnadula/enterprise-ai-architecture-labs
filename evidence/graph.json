@@ -1,0 +1,1065 @@
+{
+  "A": {
+    "rules": [
+      "Every parcel on the sealed manifest needs carrier acceptance. A late order also needs an acknowledged exception owner before the backup team can leave. The deadline is 16:00 UTC. Check all required services.",
+      "The carrier feed must cover the decision time and the publisher must match the approved version. Otherwise keep coverage and wait."
+    ],
+    "approved_version": "dispatch-1.0",
+    "dependencies": [
+      {
+        "service": "order-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "scope",
+            "order-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Freeze eligible orders and expected parcels",
+            "Order register"
+          ]
+        ],
+        "owner": [
+          "Dispatch operations"
+        ],
+        "interfaces": [
+          "GET /priority-orders"
+        ],
+        "events": [
+          "OrderAccepted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "manifest-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "scope",
+            "manifest-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Freeze eligible orders and expected parcels",
+            "Packing manifest"
+          ]
+        ],
+        "owner": [
+          "Warehouse systems"
+        ],
+        "interfaces": [
+          "GET /dispatch-manifest"
+        ],
+        "events": [
+          "ManifestSealed"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "label-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "pack",
+            "label-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Prepare parcels",
+            "Label service"
+          ]
+        ],
+        "owner": [
+          "Warehouse systems"
+        ],
+        "interfaces": [
+          "POST /labels"
+        ],
+        "events": [
+          "LabelPrinted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "carrier-feed",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "handoff",
+            "carrier-feed"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Confirm physical custody",
+            "Carrier feed"
+          ]
+        ],
+        "owner": [
+          "Carrier integration"
+        ],
+        "interfaces": [
+          "carrier.acceptances.v1"
+        ],
+        "events": [
+          "ParcelAccepted"
+        ],
+        "is_custody_source": true,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "case-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "exceptions",
+            "case-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Assign late handoffs",
+            "Exception desk"
+          ]
+        ],
+        "owner": [
+          "Customer care"
+        ],
+        "interfaces": [
+          "GET /exceptions"
+        ],
+        "events": [
+          "OwnerAccepted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "dispatch-api",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "dispatch-api"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Dispatch API"
+          ]
+        ],
+        "owner": [
+          "Dispatch operations"
+        ],
+        "interfaces": [
+          "GET /api/assessment"
+        ],
+        "events": [],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      }
+    ],
+    "records": {
+      "batch": "EAST-0618",
+      "manifest": {
+        "id": "MF-18",
+        "sealed_at": "2026-06-18T15:30:00Z",
+        "source": "manifest-service"
+      },
+      "orders": [
+        {
+          "id": "P-101",
+          "customer": "North Mill",
+          "parcels": [
+            "P-101-A"
+          ]
+        },
+        {
+          "id": "P-102",
+          "customer": "East Foundry",
+          "parcels": [
+            "P-102-A",
+            "P-102-B"
+          ]
+        },
+        {
+          "id": "P-103",
+          "customer": "Lake Works",
+          "parcels": [
+            "P-103-A"
+          ]
+        },
+        {
+          "id": "P-104",
+          "customer": "Ridge Plant",
+          "parcels": [
+            "P-104-A",
+            "P-104-B"
+          ]
+        },
+        {
+          "id": "P-105",
+          "customer": "Harbor Pumps",
+          "parcels": [
+            "P-105-A"
+          ]
+        },
+        {
+          "id": "P-106",
+          "customer": "Park Tools",
+          "parcels": [
+            "P-106-A"
+          ]
+        },
+        {
+          "id": "P-107",
+          "customer": "Iron Valley",
+          "parcels": [
+            "P-107-A"
+          ]
+        },
+        {
+          "id": "P-108",
+          "customer": "Pine Motors",
+          "parcels": [
+            "P-108-A"
+          ]
+        }
+      ],
+      "health": {
+        "order-service": true,
+        "manifest-service": true,
+        "label-service": true,
+        "carrier-feed": true,
+        "case-service": true,
+        "dispatch-api": true
+      },
+      "version": "dispatch-1.0",
+      "at": "2026-06-18T16:05:00Z",
+      "through": "2026-06-18T16:05:00Z",
+      "receipts": [
+        {
+          "id": "CA-031",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-101-A",
+          "time": "2026-06-18T15:35:00Z"
+        },
+        {
+          "id": "CA-032",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-A",
+          "time": "2026-06-18T15:36:00Z"
+        },
+        {
+          "id": "CA-033",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-B",
+          "time": "2026-06-18T15:37:00Z"
+        },
+        {
+          "id": "CA-034",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-103-A",
+          "time": "2026-06-18T15:38:00Z"
+        },
+        {
+          "id": "CA-035",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-104-A",
+          "time": "2026-06-18T15:40:00Z"
+        },
+        {
+          "id": "CA-036",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-105-A",
+          "time": "2026-06-18T15:41:00Z"
+        },
+        {
+          "id": "CA-037",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-106-A",
+          "time": "2026-06-18T15:42:00Z"
+        },
+        {
+          "id": "CA-038",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-107-A",
+          "time": "2026-06-18T15:43:00Z"
+        },
+        {
+          "id": "CA-039",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-108-A",
+          "time": "2026-06-18T15:44:00Z"
+        },
+        {
+          "id": "CA-032",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-A",
+          "time": "2026-06-18T15:36:00Z"
+        }
+      ],
+      "acknowledgments": []
+    }
+  },
+  "B": {
+    "rules": [
+      "Every parcel on the sealed manifest needs carrier acceptance. A late order also needs an acknowledged exception owner before the backup team can leave. The deadline is 16:00 UTC. Check all required services.",
+      "The carrier feed must cover the decision time and the publisher must match the approved version. Otherwise keep coverage and wait."
+    ],
+    "approved_version": "dispatch-1.0",
+    "dependencies": [
+      {
+        "service": "order-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "scope",
+            "order-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Freeze eligible orders and expected parcels",
+            "Order register"
+          ]
+        ],
+        "owner": [
+          "Dispatch operations"
+        ],
+        "interfaces": [
+          "GET /priority-orders"
+        ],
+        "events": [
+          "OrderAccepted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "manifest-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "scope",
+            "manifest-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Freeze eligible orders and expected parcels",
+            "Packing manifest"
+          ]
+        ],
+        "owner": [
+          "Warehouse systems"
+        ],
+        "interfaces": [
+          "GET /dispatch-manifest"
+        ],
+        "events": [
+          "ManifestSealed"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "label-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "pack",
+            "label-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Prepare parcels",
+            "Label service"
+          ]
+        ],
+        "owner": [
+          "Warehouse systems"
+        ],
+        "interfaces": [
+          "POST /labels"
+        ],
+        "events": [
+          "LabelPrinted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "carrier-feed",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "handoff",
+            "carrier-feed"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Confirm physical custody",
+            "Carrier feed"
+          ]
+        ],
+        "owner": [
+          "Carrier integration"
+        ],
+        "interfaces": [
+          "carrier.acceptances.v1"
+        ],
+        "events": [
+          "ParcelAccepted"
+        ],
+        "is_custody_source": true,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "case-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "exceptions",
+            "case-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Assign late handoffs",
+            "Exception desk"
+          ]
+        ],
+        "owner": [
+          "Customer care"
+        ],
+        "interfaces": [
+          "GET /exceptions"
+        ],
+        "events": [
+          "OwnerAccepted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "dispatch-api",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "dispatch-api"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Dispatch API"
+          ]
+        ],
+        "owner": [
+          "Dispatch operations"
+        ],
+        "interfaces": [
+          "GET /api/assessment"
+        ],
+        "events": [],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      }
+    ],
+    "records": {
+      "batch": "EAST-0618",
+      "manifest": {
+        "id": "MF-18",
+        "sealed_at": "2026-06-18T15:30:00Z",
+        "source": "manifest-service"
+      },
+      "orders": [
+        {
+          "id": "P-101",
+          "customer": "North Mill",
+          "parcels": [
+            "P-101-A"
+          ]
+        },
+        {
+          "id": "P-102",
+          "customer": "East Foundry",
+          "parcels": [
+            "P-102-A",
+            "P-102-B"
+          ]
+        },
+        {
+          "id": "P-103",
+          "customer": "Lake Works",
+          "parcels": [
+            "P-103-A"
+          ]
+        },
+        {
+          "id": "P-104",
+          "customer": "Ridge Plant",
+          "parcels": [
+            "P-104-A",
+            "P-104-B"
+          ]
+        },
+        {
+          "id": "P-105",
+          "customer": "Harbor Pumps",
+          "parcels": [
+            "P-105-A"
+          ]
+        },
+        {
+          "id": "P-106",
+          "customer": "Park Tools",
+          "parcels": [
+            "P-106-A"
+          ]
+        },
+        {
+          "id": "P-107",
+          "customer": "Iron Valley",
+          "parcels": [
+            "P-107-A"
+          ]
+        },
+        {
+          "id": "P-108",
+          "customer": "Pine Motors",
+          "parcels": [
+            "P-108-A"
+          ]
+        }
+      ],
+      "health": {
+        "order-service": true,
+        "manifest-service": true,
+        "label-service": true,
+        "carrier-feed": true,
+        "case-service": true,
+        "dispatch-api": true
+      },
+      "version": "dispatch-1.0",
+      "at": "2026-06-18T16:05:00Z",
+      "through": "2026-06-18T15:48:00Z",
+      "receipts": [
+        {
+          "id": "CA-031",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-101-A",
+          "time": "2026-06-18T15:35:00Z"
+        },
+        {
+          "id": "CA-032",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-A",
+          "time": "2026-06-18T15:36:00Z"
+        },
+        {
+          "id": "CA-033",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-B",
+          "time": "2026-06-18T15:37:00Z"
+        },
+        {
+          "id": "CA-034",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-103-A",
+          "time": "2026-06-18T15:38:00Z"
+        },
+        {
+          "id": "CA-035",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-104-A",
+          "time": "2026-06-18T15:40:00Z"
+        },
+        {
+          "id": "CA-036",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-105-A",
+          "time": "2026-06-18T15:41:00Z"
+        },
+        {
+          "id": "CA-037",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-106-A",
+          "time": "2026-06-18T15:42:00Z"
+        },
+        {
+          "id": "CA-038",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-107-A",
+          "time": "2026-06-18T15:43:00Z"
+        },
+        {
+          "id": "CA-039",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-108-A",
+          "time": "2026-06-18T15:44:00Z"
+        },
+        {
+          "id": "CA-032",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-A",
+          "time": "2026-06-18T15:36:00Z"
+        }
+      ],
+      "acknowledgments": []
+    }
+  },
+  "C": {
+    "rules": [
+      "Every parcel on the sealed manifest needs carrier acceptance. A late order also needs an acknowledged exception owner before the backup team can leave. The deadline is 16:00 UTC. Check all required services.",
+      "The carrier feed must cover the decision time and the publisher must match the approved version. Otherwise keep coverage and wait."
+    ],
+    "approved_version": "dispatch-1.0",
+    "dependencies": [
+      {
+        "service": "order-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "scope",
+            "order-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Freeze eligible orders and expected parcels",
+            "Order register"
+          ]
+        ],
+        "owner": [
+          "Dispatch operations"
+        ],
+        "interfaces": [
+          "GET /priority-orders"
+        ],
+        "events": [
+          "OrderAccepted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "manifest-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "scope",
+            "manifest-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Freeze eligible orders and expected parcels",
+            "Packing manifest"
+          ]
+        ],
+        "owner": [
+          "Warehouse systems"
+        ],
+        "interfaces": [
+          "GET /dispatch-manifest"
+        ],
+        "events": [
+          "ManifestSealed"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "label-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "pack",
+            "label-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Prepare parcels",
+            "Label service"
+          ]
+        ],
+        "owner": [
+          "Warehouse systems"
+        ],
+        "interfaces": [
+          "POST /labels"
+        ],
+        "events": [
+          "LabelPrinted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "carrier-feed",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "handoff",
+            "carrier-feed"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Confirm physical custody",
+            "Carrier feed"
+          ]
+        ],
+        "owner": [
+          "Carrier integration"
+        ],
+        "interfaces": [
+          "carrier.acceptances.v1"
+        ],
+        "events": [
+          "ParcelAccepted"
+        ],
+        "is_custody_source": true,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "case-service",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "exceptions",
+            "case-service"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Assign late handoffs",
+            "Exception desk"
+          ]
+        ],
+        "owner": [
+          "Customer care"
+        ],
+        "interfaces": [
+          "GET /exceptions"
+        ],
+        "events": [
+          "OwnerAccepted"
+        ],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      },
+      {
+        "service": "dispatch-api",
+        "paths": [
+          [
+            "same-day",
+            "fulfilment",
+            "dispatch-api"
+          ]
+        ],
+        "labels": [
+          [
+            "Hand every priority parcel to the carrier by 16:00 UTC",
+            "Priority fulfilment",
+            "Dispatch API"
+          ]
+        ],
+        "owner": [
+          "Dispatch operations"
+        ],
+        "interfaces": [
+          "GET /api/assessment"
+        ],
+        "events": [],
+        "is_custody_source": false,
+        "metrics": [
+          "Orders with all parcels accepted by the cutoff"
+        ]
+      }
+    ],
+    "records": {
+      "batch": "EAST-0618",
+      "manifest": {
+        "id": "MF-18",
+        "sealed_at": "2026-06-18T15:30:00Z",
+        "source": "manifest-service"
+      },
+      "orders": [
+        {
+          "id": "P-101",
+          "customer": "North Mill",
+          "parcels": [
+            "P-101-A"
+          ]
+        },
+        {
+          "id": "P-102",
+          "customer": "East Foundry",
+          "parcels": [
+            "P-102-A",
+            "P-102-B"
+          ]
+        },
+        {
+          "id": "P-103",
+          "customer": "Lake Works",
+          "parcels": [
+            "P-103-A"
+          ]
+        },
+        {
+          "id": "P-104",
+          "customer": "Ridge Plant",
+          "parcels": [
+            "P-104-A",
+            "P-104-B"
+          ]
+        },
+        {
+          "id": "P-105",
+          "customer": "Harbor Pumps",
+          "parcels": [
+            "P-105-A"
+          ]
+        },
+        {
+          "id": "P-106",
+          "customer": "Park Tools",
+          "parcels": [
+            "P-106-A"
+          ]
+        },
+        {
+          "id": "P-107",
+          "customer": "Iron Valley",
+          "parcels": [
+            "P-107-A"
+          ]
+        },
+        {
+          "id": "P-108",
+          "customer": "Pine Motors",
+          "parcels": [
+            "P-108-A"
+          ]
+        }
+      ],
+      "health": {
+        "order-service": true,
+        "manifest-service": true,
+        "label-service": true,
+        "carrier-feed": true,
+        "case-service": true,
+        "dispatch-api": true
+      },
+      "version": "dispatch-1.0",
+      "at": "2026-06-18T16:09:00Z",
+      "through": "2026-06-18T16:09:00Z",
+      "receipts": [
+        {
+          "id": "CA-031",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-101-A",
+          "time": "2026-06-18T15:35:00Z"
+        },
+        {
+          "id": "CA-032",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-A",
+          "time": "2026-06-18T15:36:00Z"
+        },
+        {
+          "id": "CA-033",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-B",
+          "time": "2026-06-18T15:37:00Z"
+        },
+        {
+          "id": "CA-034",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-103-A",
+          "time": "2026-06-18T15:38:00Z"
+        },
+        {
+          "id": "CA-035",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-104-A",
+          "time": "2026-06-18T15:40:00Z"
+        },
+        {
+          "id": "CA-036",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-105-A",
+          "time": "2026-06-18T15:41:00Z"
+        },
+        {
+          "id": "CA-037",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-106-A",
+          "time": "2026-06-18T15:42:00Z"
+        },
+        {
+          "id": "CA-038",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-107-A",
+          "time": "2026-06-18T15:43:00Z"
+        },
+        {
+          "id": "CA-039",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-108-A",
+          "time": "2026-06-18T15:44:00Z"
+        },
+        {
+          "id": "CA-032",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-102-A",
+          "time": "2026-06-18T15:36:00Z"
+        },
+        {
+          "id": "CA-040",
+          "type": "ParcelAccepted",
+          "source": "carrier-feed",
+          "parcel": "P-104-B",
+          "time": "2026-06-18T16:07:00Z"
+        }
+      ],
+      "acknowledgments": [
+        {
+          "type": "OwnerAccepted",
+          "source": "case-service",
+          "id": "EX-104",
+          "order_id": "P-104",
+          "owner": "Mira / Customer care",
+          "time": "2026-06-18T16:09:00Z"
+        }
+      ]
+    }
+  }
+}

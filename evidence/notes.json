@@ -1,0 +1,53 @@
+{
+  "A": {
+    "query": "Can the backup dispatch crew stand down after the label service recovered?",
+    "retrieved": [
+      {
+        "id": "OPS",
+        "text": "After the label service has recovered, Dispatch operations decides whether the backup crew can stand down. A label proves preparation only."
+      },
+      {
+        "id": "LABEL",
+        "text": "Label service recovery restores label printing. The carrier feed is the authority on custody."
+      },
+      {
+        "id": "RULE",
+        "text": "Every parcel on the sealed manifest needs carrier acceptance. A late order also needs an acknowledged exception owner before the backup team can leave. The deadline is 16:00 UTC. Check all required services."
+      }
+    ]
+  },
+  "B": {
+    "query": "Can the backup dispatch crew stand down after the label service recovered?",
+    "retrieved": [
+      {
+        "id": "OPS",
+        "text": "After the label service has recovered, Dispatch operations decides whether the backup crew can stand down. A label proves preparation only."
+      },
+      {
+        "id": "LABEL",
+        "text": "Label service recovery restores label printing. The carrier feed is the authority on custody."
+      },
+      {
+        "id": "RULE",
+        "text": "Every parcel on the sealed manifest needs carrier acceptance. A late order also needs an acknowledged exception owner before the backup team can leave. The deadline is 16:00 UTC. Check all required services."
+      }
+    ]
+  },
+  "C": {
+    "query": "Can the backup dispatch crew stand down after the label service recovered?",
+    "retrieved": [
+      {
+        "id": "OPS",
+        "text": "After the label service has recovered, Dispatch operations decides whether the backup crew can stand down. A label proves preparation only."
+      },
+      {
+        "id": "LABEL",
+        "text": "Label service recovery restores label printing. The carrier feed is the authority on custody."
+      },
+      {
+        "id": "RULE",
+        "text": "Every parcel on the sealed manifest needs carrier acceptance. A late order also needs an acknowledged exception owner before the backup team can leave. The deadline is 16:00 UTC. Check all required services."
+      }
+    ]
+  }
+}

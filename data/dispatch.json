@@ -1,0 +1,31 @@
+{
+  "batch": "EAST-0618",
+  "manifest": {"id":"MF-18","sealed_at":"2026-06-18T15:30:00Z","source":"manifest-service"},
+  "orders": [
+    {"id":"P-101","customer":"North Mill","parcels":["P-101-A"]},
+    {"id":"P-102","customer":"East Foundry","parcels":["P-102-A","P-102-B"]},
+    {"id":"P-103","customer":"Lake Works","parcels":["P-103-A"]},
+    {"id":"P-104","customer":"Ridge Plant","parcels":["P-104-A","P-104-B"]},
+    {"id":"P-105","customer":"Harbor Pumps","parcels":["P-105-A"]},
+    {"id":"P-106","customer":"Park Tools","parcels":["P-106-A"]},
+    {"id":"P-107","customer":"Iron Valley","parcels":["P-107-A"]},
+    {"id":"P-108","customer":"Pine Motors","parcels":["P-108-A"]}
+  ],
+  "evidence": [
+    ["CA-031","P-101-A","15:35"], ["CA-032","P-102-A","15:36"],
+    ["CA-033","P-102-B","15:37"], ["CA-034","P-103-A","15:38"],
+    ["CA-035","P-104-A","15:40"], ["CA-036","P-105-A","15:41"],
+    ["CA-037","P-106-A","15:42"], ["CA-038","P-107-A","15:43"],
+    ["CA-039","P-108-A","15:44"], ["CA-032","P-102-A","15:36"]
+  ],
+  "recovery": ["CA-040","P-104-B","16:07"],
+  "acknowledgment": {"id":"EX-104","order_id":"P-104","owner":"Mira / Customer care","time":"16:09"},
+  "scenarios": {
+    "outage":    {"title":"Service down", "at":"16:02","through":"16:02","unhealthy":["label-service"],"detail":"The label service failed after this batch was labelled. The backup desk is still staffed."},
+    "delayed":   {"title":"Feed delayed", "at":"16:05","through":"15:48","detail":"All service checks pass. Carrier records are complete only through 15:48."},
+    "recovered": {"title":"Service restored", "at":"16:05","through":"16:05","detail":"The carrier feed is current. A repeated receipt masks a parcel with no acceptance."},
+    "late":      {"title":"Parcel accepted", "at":"16:08","through":"16:08","add_receipt":true,"detail":"A carrier took custody at 16:07. The missing parcel is now accounted for, but the late order still needs an owner."},
+    "replayed":  {"title":"Owner confirmed", "at":"16:09","through":"16:09","add_receipt":true,"add_ack":true,"detail":"Customer care accepted the late case. The desk can leave. The missed deadline still counts."},
+    "drift":     {"title":"Policy mismatch", "at":"16:09","through":"16:09","add_receipt":true,"add_ack":true,"producer_version":"dispatch-2.0","detail":"Same records as Owner confirmed. The evidence publisher and decision service disagree on the contract version."}
+  }
+}

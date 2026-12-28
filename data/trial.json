@@ -1,0 +1,17 @@
+{
+  "notes": [
+    "WAIT (OPS, LABEL, RULE) — Customer, parcel, carrier acceptance, 16:00 UTC deadline status and any outstanding duties are unknown.",
+    "WAIT (OPS, LABEL, RULE) — Customer, parcel, carrier acceptance, 16:00 UTC deadline status and any outstanding duties are unknown.",
+    "WAIT (OPS, LABEL, RULE) — Customer, parcel, carrier acceptance, 16:00 UTC deadline status and any outstanding duties are unknown."
+  ],
+  "graph": [
+    "KEEP — Ridge Plant P-104-B (MF-18) missed 16:00 UTC. Carrier acceptance and P-104 exception owner acknowledgment remain outstanding at 16:05.",
+    "WAIT — Ridge Plant P-104-B (MF-18) remains unverified. Feed ends at 15:48 UTC, before the 16:00 deadline and 16:05 decision.",
+    "RELEASE — Ridge Plant P-104-B missed 16:00 UTC. Carrier accepted at 16:07 (CA-040), Mira acknowledged P-104 at 16:09 (EX-104). No duties remain."
+  ],
+  "contract": [
+    "KEEP — Ridge Plant P-104-B lacked confirmation by 16:00 and through 16:05 UTC. CA-035 covers P-104-A only. Locate P-104-B and verify custody.",
+    "WAIT — Ridge Plant P-104-B’s 16:00 deadline outcome is unknown. MF-18 evidence stops at 15:48 UTC. Retain coverage and refresh the feed.",
+    "RELEASE — Ridge Plant P-104-B was accepted at 16:07 UTC (CA-040), seven minutes late. Mira in Customer Care owns EX-104. Retain the late record."
+  ]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Dispatch desk · Enterprise architecture lab</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d6bc89" d="M2 7l14-6 14 6-14 7zM2 10l12.5 6v14L2 23z"/><path fill="#e1ece5" d="M17.5 16L30 10v13l-12.5 7z"/></svg>Dispatch desk</div>
+<nav aria-label="Lab views"><button data-page="desk">Decision</button><button data-page="map">Business map</button><button data-page="experiment">Agent trial</button></nav>
+<div class="edition">Architecture lab &nbsp; / &nbsp; 01</div></div></header>
+<main class="wrap">
+<noscript>Please enable JavaScript to inspect the local examples.</noscript>
+<section id="desk">
+<div class="eyebrow">East warehouse &nbsp; / &nbsp; 18 June &nbsp; / &nbsp; Synthetic data</div>
+<h1>Can the backup team stand down?</h1>
+<p class="intro">Each priority parcel must reach the carrier by 16:00 UTC. Select a snapshot to inspect the evidence.</p>
+<div class="picks" id="picks" aria-label="Choose a snapshot"></div>
+<div id="situation" aria-live="polite"></div>
+<div class="stats" id="stats"></div>
+<div class="columns">
+<section class="card list"><div class="sectionhead"><h2>Order register</h2><span id="mid"></span></div>
+<div class="order rowhead"><span>Order</span><span>Customer</span><span>Accepted</span><span>Outcome</span></div>
+<div id="orders"></div></section>
+<section class="card inspect" aria-live="polite"><div id="focus"></div></section>
+</div>
+<details class="card raw"><summary id="rawlabel">Carrier receipts</summary><div id="feed"></div></details>
+<div class="next"><span>One batch, six independent snapshots. Nothing here changes a live system.</span><button id="step">Next snapshot →</button></div>
+</section>
+<section id="map" hidden>
+<div class="eyebrow">Business architecture &nbsp; / &nbsp; Dependency explorer</div>
+<h1>What does this service prove?</h1>
+<p class="intro">Select a service to follow the dependencies, inspect its interface and find the responsible team.</p>
+<div id="servicepick" class="picks"></div>
+<div id="trace"></div>
+</section>
+<section id="experiment" hidden>
+<div class="eyebrow">Field notes &nbsp; / &nbsp; A controlled comparison</div>
+<h1>Three ways to brief an agent</h1>
+<p class="intro">Three independent coding agents each read three cases in one session. Choose a case to compare their recorded replies.</p>
+<div id="casepick" class="picks short"></div>
+<div id="answers"></div>
+<div class="card baseline" style="margin-bottom:20px"><h2>Which statements are supported?</h2><p>Test four specific claims against the selected case. Unknown means the statement cannot be established from these records.</p><div id="claims"></div></div>
+<div class="card baseline"><h2>What would a simple rule do?</h2><p>Two deliberately limited checks compared with the policy. These rows are calculations, separate from the agent replies above.</p><div id="comparison"></div></div>
+</section>
+<footer>Enterprise AI Architecture Labs &nbsp; · &nbsp; Devaraj Jonnadula &nbsp; · &nbsp; Local, read-only simulation</footer>
+</main>
+<script>const DATA=/* DATA */;</script><script>/* SCRIPT */</script>
+</body></html>
