@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retry amplification · HTTP trace</title>
+<style>
+:root{--ink:#142C3B;--teal:#006D66;--red:#C53D22;--line:#c6cdc6;--muted:#465e62}
+*{box-sizing:border-box}
+body{margin:0;background:#F8F6EF;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:clamp(18px,4vw,44px)}
+header,.controls,.summary,.row,.heading{display:flex;align-items:center;gap:20px}
+header,.heading{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:13px}
+header b,label,.heading,.caps{font:600 12px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase}
+header b{color:var(--teal)}
+header b:before{content:"";display:inline-block;vertical-align:-2px;height:14px;width:5px;margin:0 22px 0 3px;transform:skew(-20deg);background:currentColor;box-shadow:8px 0,16px 0 var(--red)}
+code{font:14px ui-monospace,monospace}
+h1{font:normal clamp(34px,6.5vw,64px)/1.05 Georgia,serif;letter-spacing:-.05em;margin:25px 0 10px}
+p{margin:0;color:var(--muted)}
+.controls{align-items:end;margin:25px 0 30px}
+label{flex:1;color:var(--muted);min-width:0}
+select,button{height:46px;font:500 16px system-ui;border-radius:4px;cursor:pointer}
+select{display:block;margin-top:6px;width:100%;color:var(--ink);background:transparent;border:1px solid #768888;padding:0 10px}
+button{width:150px;color:#fff;border:0;background:var(--teal)}
+button:hover{background:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.summary{padding:18px 0;gap:14px;border-top:2px solid var(--ink)}
+#total{font:64px/1 Georgia,serif;min-width:.5em}
+#budget{display:block;font-weight:700}
+#final{margin-left:auto;text-align:right}
+#response{display:block;font:normal clamp(20px,3vw,28px)/1.25 Georgia,serif}
+.heading,.caps{color:var(--muted)}
+.heading,.row{padding:12px 0;border-bottom:1px solid var(--line)}
+.heading{justify-content:start;border-top:1px solid var(--line)}
+.heading span:first-child,.row>b{flex:0 0 23%}
+.row>b{font:normal 22px Georgia,serif}
+ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:9px;list-style:none;margin:0;padding:0}
+li{background:#006D660d;border-top:3px solid var(--teal);padding:10px 12px;line-height:1.25}
+li.over{background:#C53D220c;border-color:var(--red)}
+li span{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;color:var(--muted)}
+li b{display:block;margin-top:7px;font-size:20px;font-variant-numeric:tabular-nums}
+li b small{font-size:inherit}
+li.over strong,.summary .over{color:var(--red)}
+.ok,li strong{color:var(--teal)}
+.pending{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.playing li{transition:opacity .22s}.pending{opacity:0}}
+#note{margin-top:18px;max-width:78ch}
+@media(max-width:760px){
+ .heading,.row{gap:10px}
+ .row>b{font-size:18px}
+ li{padding:9px 6px}
+ li span{font-size:12px}
+ .controls{gap:12px;flex-wrap:wrap}
+ button{flex-basis:100%}
+}
+@media(max-width:640px){
+ header{gap:0}header b,code,.heading,.caps{font-size:11px}
+ p,.summary{font-size:14px}
+ .controls,.summary{flex-wrap:wrap;margin:18px 0}
+ label,button{flex:0 0 100%}
+ .summary{margin-bottom:0;gap:10px}
+ #response{font-size:17px}
+ #total{font-size:46px}
+ #final{flex:1 0 100%;display:flex;justify-content:space-between;align-items:center;text-align:right}
+ .heading span:first-child,.row>b{flex-basis:25%;min-width:68px}
+ .heading{letter-spacing:.04em}
+ .row>b{font-size:16px}
+ ol{gap:5px}
+ li span{display:grid;gap:3px;font-size:11px}
+ li b{font-size:16px}
+ li b small{display:block;font-size:11px}
+}
+</style>
+<main>
+<header><b>HTTP trace</b><code>GET /stock · #<span id="id"></span></code></header>
+<h1>Retry amplification</h1>
+<p>Follow one request from the gateway through the catalog. This replay uses recorded local HTTP traffic and sends no new requests.</p>
+<div class="controls">
+<label>Retry plan
+<select id="plan">
+<option value="base">Base · no retries</option>
+<option value="gateway">Gateway only</option>
+<option value="sdk">SDK only</option>
+<option value="merged" selected>Merged · both layers</option>
+<option value="fixed">Fixed · SDK owns retries</option>
+</select></label>
+<label>Inventory response
+<select id="fault">
+<option value="down" selected>Always unavailable (503)</option>
+<option value="healthy">Healthy (200)</option>
+<option value="missing">Missing (404)</option>
+<option value="recover:1">Recovers on call 2</option>
+<option value="recover:2">Recovers on call 3</option>
+<option value="recover:3">Recovers on call 4</option>
+<option value="recover:8">Recovers on call 9</option>
+</select></label>
+<button id="replay" type="button">Replay</button>
+</div>
+<div class="summary" aria-live="polite" aria-atomic="true">
+<span id="total"></span>
+<div><span class="caps">Inventory calls · cap of 3</span><span id="budget"></span></div>
+<div id="final"><span class="caps">Final response</span><span id="response"></span></div>
+</div>
+<div class="heading"><span>Gateway → catalog</span><span>SDK → inventory</span></div>
+<div id="rows"></div>
+<p id="note"></p>
+</main>
+<script>
+const traces = __TRACE_DATA__;
+const el = id => document.getElementById(id);
+const plan = el('plan'), fault = el('fault'), replay = el('replay');
+const reasons = {200:'OK',404:'Not Found',503:'Service Unavailable'};
+let timer;
+
+function render(play = false) {
+  clearInterval(timer);
+  timer = null;
+  const t = traces.find(r => r.plan === plan.value && r.fault === fault.value);
+  const n = t.calls.length;
+  el('id').textContent = t.id;
+  const rows = el('rows');
+  rows.replaceChildren();
+  rows.classList.toggle('playing', play);
+  let list, last;
+  const cells = t.calls.map((call, i) => {
+    if (call.gateway !== last) {
+      last = call.gateway;
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<b>Attempt ' + last + '</b><ol aria-label="SDK calls for gateway attempt ' + last + '"></ol>';
+      rows.append(row);
+      list = row.lastChild;
+    }
+    const cell = document.createElement('li');
+    cell.classList.toggle('over', i >= 3);
+    cell.innerHTML = '<span><strong>Call ' + (i+1) + '</strong> SDK ' + call.sdk + '</span><b><small>HTTP</small> ' + call.status + '</b>';
+    list.append(cell);
+    return cell;
+  });
+
+  function reveal(count) {
+    const done = count === n;
+    const extra = count - 3;
+    cells.forEach((cell, i) => cell.classList.toggle('pending', i >= count));
+    el('total').textContent = count;
+    el('total').className = el('budget').className = extra > 0 ? 'over' : 'ok';
+    el('budget').textContent = extra > 0 ? extra + (extra === 1 ? ' call over the cap' : ' calls over the cap') : 'Within the cap';
+    el('response').textContent = done ? t.status + ' ' + reasons[t.status] : 'Waiting…';
+    el('note').textContent = t.catalog > 1
+      ? 'Each gateway attempt starts a new catalog request. The SDK counter restarts at 1 each time. The three-call cap applies across all rows.'
+      : 'Each row is one catalog request. The SDK number counts attempts within that row. The cap includes the initial call.';
+    if (done && extra > 0 && t.status === 200) {
+      el('note').textContent += ' The request succeeded only after exceeding the cap.';
+    }
+    if (done && t.fault.startsWith('recover') && t.status === 503) {
+      el('note').textContent += ' This plan stopped before the service recovered.';
+    }
+    replay.textContent = done ? 'Replay' : 'Show all';
+    if (done) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+  if (!play) return reveal(n);
+  let count = 0;
+  reveal(0);
+  timer = setInterval(() => reveal(++count), 480);
+}
+plan.onchange = fault.onchange = () => render();
+replay.onclick = () => render(timer === null);
+render();
+</script>
+</html>

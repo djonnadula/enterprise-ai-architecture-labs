@@ -1,6 +1,6 @@
 CARGO ?= cargo
 
-.PHONY: run test verify export lint up down
+.PHONY: run test verify export lint up down retry-check
 
 run:
 	$(CARGO) run --locked -- serve --host 127.0.0.1 --port 8787
@@ -14,7 +14,10 @@ export:
 	$(CARGO) run --locked -- export out/Dashboard.html
 	test -s out/Dashboard.html
 
-verify: test export
+verify: test export retry-check
+
+retry-check:
+	cd labs/02-retry-amplification && sh scripts/verify.sh
 
 lint:
 	$(CARGO) fmt --all -- --check

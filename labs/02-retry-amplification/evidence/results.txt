@@ -1,0 +1,56 @@
+One GET /stock per row. Inventory always returns 503. Cap = 3 calls.
+plan     gateway catalog inventory final   cap
+base           1       1         1   503   PASS
+gateway        1       3         3   503   PASS
+sdk            1       1         3   503   PASS
+merged         1       3         9   503   FAIL
+fixed          1       1         3   503   PASS
+
+GET /stock   trace=1   plan=merged   fault=down
+call   gateway attempt   SDK attempt   inventory
+   1                 1             1         503
+   2                 1             2         503
+   3                 1             3         503
+   4                 2             1         503
+   5                 2             2         503
+   6                 2             3         503
+   7                 3             1         503
+   8                 3             2         503
+   9                 3             3         503
+gateway=1 catalog=3 inventory=9 final=503 budget=9/3 FAIL
+
+GET /stock   trace=1   plan=fixed   fault=down
+call   gateway attempt   SDK attempt   inventory
+   1                 1             1         503
+   2                 1             2         503
+   3                 1             3         503
+gateway=1 catalog=1 inventory=3 final=503 budget=3/3 PASS
+
+GET /stock   trace=1   plan=merged   fault=recover:2
+call   gateway attempt   SDK attempt   inventory
+   1                 1             1         503
+   2                 1             2         503
+   3                 1             3         200
+gateway=1 catalog=1 inventory=3 final=200 budget=3/3 PASS
+
+GET /stock   trace=1   plan=fixed   fault=recover:2
+call   gateway attempt   SDK attempt   inventory
+   1                 1             1         503
+   2                 1             2         503
+   3                 1             3         200
+gateway=1 catalog=1 inventory=3 final=200 budget=3/3 PASS
+
+GET /stock   trace=1   plan=merged   fault=recover:3
+call   gateway attempt   SDK attempt   inventory
+   1                 1             1         503
+   2                 1             2         503
+   3                 1             3         503
+   4                 2             1         200
+gateway=1 catalog=2 inventory=4 final=200 budget=4/3 FAIL
+
+GET /stock   trace=1   plan=fixed   fault=recover:3
+call   gateway attempt   SDK attempt   inventory
+   1                 1             1         503
+   2                 1             2         503
+   3                 1             3         503
+gateway=1 catalog=1 inventory=3 final=503 budget=3/3 PASS

@@ -1,5 +1,7 @@
 # Enterprise AI Architecture Labs
 
+Also in this repository · [Lab 02 · One request, nine inventory calls](labs/02-retry-amplification/)
+
 ## 01 · Can the backup dispatch team stand down?
 
 At 16:05 UTC, all six service indicators are green. Ten carrier messages have arrived for ten expected parcels. The warehouse supervisor wants to send the backup crew home.
@@ -86,3 +88,14 @@ All examples use GET on the default loopback address. Click a route with the ser
 The six services are simulated. The application has no persistent state, user authentication or integration with a warehouse. Keep it on a local machine with fictional data. The manifest is a separate reference file that an editor can change. Source authenticity and completeness are assumptions.
 
 Devaraj Jonnadula built this teaching lab with AI assistance. Gary Stafford’s [When AI Agents Need an Ontology and a Semantic Layer](https://blog.latentthoughts.com/when-ai-agents-need-an-ontology-and-a-semantic-layer) inspired the comparison of evidence and decision rules.
+
+## 02 · One request, nine inventory calls
+
+Two coding agents added retries to separate clients. Each change passed in isolation. Run the [Rust retry lab](labs/02-retry-amplification/) to see the merged trace, compare the single-owner fix and try a recovery on call four.
+
+```sh
+cd labs/02-retry-amplification
+cargo run --offline --locked -- demo
+```
+
+Lab 02 is an independent crate with no external dependencies. From the repository root, `make retry-check` runs its tests and local Git replay. The existing `make verify` target now checks both labs.

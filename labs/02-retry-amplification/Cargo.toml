@@ -1,0 +1,11 @@
+[package]
+name = "retry-lab"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+description = "A loopback HTTP experiment in retry amplification"
+
+[workspace]
+
+[dependencies]
